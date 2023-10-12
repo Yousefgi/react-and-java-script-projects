@@ -1,0 +1,17 @@
+.visible {
+    display: block;
+}
+.hidden {
+    display: none;
+}
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+    #responsiveCase{
+        display: flex;
+        flex-direction: column-reverse;
+    }
+}
+@media screen and (max-width: 767px) {
+    .imageDiv{
+        display: none;
+    }
+}
