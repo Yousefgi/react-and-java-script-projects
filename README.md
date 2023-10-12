@@ -23,6 +23,36 @@ Acceptance criteria:
 
 ---
 
+Second Page:
+
+The second page will be a landing page as well that will display Pokemon information in cards form. This page will display around 150 random pokemon in each render/load.
+
+Feature list:
+1- Order the Pokemons' list ​ alphabetically (case insensitive)
+2- Cards should display Poke's name, number.
+3- Upon clicking any poke card, I want to be able to see it's stats (such as special-attack, hp etc..) by numbers, those states should be displayed using a pop up or a drawer.
+4- search bar, I want to be able to search for a pokemon within the displayed pokes by name. I want this to be dynamic as I want to see the card being sorted with every char I type
+5- when hovering over cards, I want to see small animation of the current hovered card to be raised up.
+
+EXTRA features:
+once the above is done and you you feel like doing the below:
+1- Card now should display Poke's name, number, types and base experience
+2- Order the the pokes depending on their base experience (strongest to weakest) - you can add a filter button that says "Filter Strength"
+
+Acceptance criteria:
+1- Use the following public API: https://pokeapi.co/
+2- the page should be responsive - use the breakpoint values in the image called breakpoints
+3- Only Vanilla JS is allowed, please do not use any external libraries or third party.
+4- please use bootstrap for CSS.  
+6- Handle edge cases like validation, errors and placeholders and add needed loaders
+7- use localStorage to help you our with filtering and data manipulations
+
+NOTES:
+1- there is two images called poke2 and stats , please use them as a reference
+2- here is an already done website with a lot of features to help our when you are confused https://pokeapi.webflow.io/
+
+---
+
 MORE LEARNING MATERIALS WHEN YOU WANT:
 ○ Introduction to JavaScript: https://www.youtube.com/watch?v=W6NZfCO5SIk
 ○ JavaScript and the DOM: https://www.youtube.com/watch?v=wKBu_dEaF9E
