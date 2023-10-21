@@ -25,19 +25,6 @@ document.getElementById('loginForm').addEventListener('submit', function (e) {
         // Successful login
         emailAlertMessage.textContent = '';
         passwordAlertMessage.textContent = '';
-        let firstPage = document.getElementById('firstPage');
-        let secondPage = document.getElementById('secondPage');
-        firstPage.classList.remove('visible');
-        firstPage.classList.add('hidden');
-        secondPage.classList.remove('hidden');
-        secondPage.classList.add('visible');
+        window.location.href = "poke_html.html";
     }
 });
-
-document.getElementById('backButton').addEventListener('submit', function (r) {
-    r.preventDefault();
-    secondPage.classList.remove('visible');
-    secondPage.classList.add('hidden');
-    firstPage.classList.remove('hidden');
-    firstPage.classList.add('visible');
-})
