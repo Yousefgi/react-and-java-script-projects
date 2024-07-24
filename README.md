@@ -1,4 +1,4 @@
-# sami-js
+# JS, HTML, CSS
 
 This is a JS task where you will be building a simple site using JS, HTML, CSS and Bootstrap. This site will consists of two pages that will be given one after another.
 
