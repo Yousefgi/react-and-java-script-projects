@@ -1,6 +1,6 @@
 # JS, HTML, CSS
 
-This is a JS task where you will be building a simple site using JS, HTML, CSS and Bootstrap. This site will consists of two pages that will be given one after another.
+This is a JS task where you will be building a simple site using JS, HTML, CSS. This site will consists of two pages that will be given one after another.
 
 First Page:
 
@@ -17,7 +17,7 @@ Please note that the textfields should not be empty, if the user clicks on the b
 Acceptance criteria:
 1- the page should be responsive - use the breakpoint values in the image called breakpoints
 2- Only Vanilla JS is allowed, please do not use any external libraries or third party.
-3- please use bootstrap for CSS.
+3- Please use vanilla CSS.
 4- use the image landing-login as a reference (please note, you can build it the way you want, the page is just a reference to to get an idea how it looks like)
 5- the alert I want is not a snackbar but an inline message that appears (please refer to alert reference image to understand how it should look)
 
@@ -43,7 +43,7 @@ Acceptance criteria:
 1- Use the following public API: https://pokeapi.co/
 2- the page should be responsive - use the breakpoint values in the image called breakpoints
 3- Only Vanilla JS is allowed, please do not use any external libraries or third party.
-4- please use bootstrap for CSS.  
+4- Please use vanilla CSS.
 6- Handle edge cases like validation, errors and placeholders and add needed loaders
 7- use localStorage to help you our with filtering and data manipulations
 
@@ -56,6 +56,7 @@ NOTES:
 MORE LEARNING MATERIALS WHEN YOU WANT:
 ○ Introduction to JavaScript: https://www.youtube.com/watch?v=W6NZfCO5SIk
 ○ JavaScript and the DOM: https://www.youtube.com/watch?v=wKBu_dEaF9E
+○ API integration in vanilla JS https://hojaleaks.com/4-steps-to-integrate-apis-in-vanilla-javascript --> IMPORTANT
 
 ● TOOLS:
 ○ ESLint: https://www.youtube.com/watch?v=mfGkKlMDfwQ
@@ -65,10 +66,6 @@ MORE LEARNING MATERIALS WHEN YOU WANT:
 ○ KISS, YAGNI, DRY, SOLID: https://www.youtube.com/watch?v=0onAkQAE7AY
 ○ JavaScript Best Practices and Naming Conventions: https://www.youtube.com/watch?v=RMN_bkZ1KM0
 
-● Package managers
-○ What is NPM: https://www.youtube.com/watch?v=s70-Vsud9Vk
-○ NPM vs Yarn: https://www.youtube.com/watch?v=0DGClZD5LEM
-
 ● CSS
 ○ Vanilla CSS vs. Bootstrap vs. TailwindCSS: https://www.youtube.com/watch?v=vmXIGdP8KN8
 ○ Most Important CSS Properties with Example: https://www.youtube.com/watch?v=mcSdH1-5tGA
@@ -77,3 +74,7 @@ MORE LEARNING MATERIALS WHEN YOU WANT:
 ○ A Complete guide to CSS Grid: https://css-tricks.com/snippets/css/complete-guide-grid/
 ○ Responsive Design: https://www.youtube.com/watch?v=na-X_SM8vg0
 ○ CSS Animation in 100 Seconds: https://www.youtube.com/watch?v=HZHHBwzmJLk
+
+● Package managers
+○ What is NPM: https://www.youtube.com/watch?v=s70-Vsud9Vk
+○ NPM vs Yarn: https://www.youtube.com/watch?v=0DGClZD5LEM
