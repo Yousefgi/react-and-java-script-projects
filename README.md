@@ -57,6 +57,7 @@ MORE LEARNING MATERIALS WHEN YOU WANT:
 ○ Introduction to JavaScript: https://www.youtube.com/watch?v=W6NZfCO5SIk
 ○ JavaScript and the DOM: https://www.youtube.com/watch?v=wKBu_dEaF9E
 ○ API integration in vanilla JS https://hojaleaks.com/4-steps-to-integrate-apis-in-vanilla-javascript --> IMPORTANT
+difference between promises and async/await: https://medium.com/version-1/difference-between-promise-and-async-await-95e453182f55 , https://www.naukri.com/code360/library/difference-between-promise-and-async-await
 
 ● TOOLS:
 ○ ESLint: https://www.youtube.com/watch?v=mfGkKlMDfwQ
@@ -65,6 +66,7 @@ MORE LEARNING MATERIALS WHEN YOU WANT:
 ● Best practices
 ○ KISS, YAGNI, DRY, SOLID: https://www.youtube.com/watch?v=0onAkQAE7AY
 ○ JavaScript Best Practices and Naming Conventions: https://www.youtube.com/watch?v=RMN_bkZ1KM0
+○ clean code practices: https://dev.to/favourmark05/writing-clean-code-best-practices-and-principles-3amh
 
 ● CSS
 ○ Vanilla CSS vs. Bootstrap vs. TailwindCSS: https://www.youtube.com/watch?v=vmXIGdP8KN8
