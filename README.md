@@ -37,7 +37,7 @@ Feature list:
 EXTRA features:
 once the above is done and you you feel like doing the below:
 1- Card now should display Poke's name, number, types and base experience
-2- Order the the pokes depending on their base experience (strongest to weakest) - you can add a filter button that says "Filter Strength"
+2- Order the the pokes depending on their base experience (strongest to weakest) - you can add a filter button that says "Filter Strength" and besides it add a new button called "Reset" which on click, resets the pokes to alphabetic order
 
 Acceptance criteria:
 1- Use the following public API: https://pokeapi.co/
