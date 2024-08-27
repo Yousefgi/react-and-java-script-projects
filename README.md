@@ -14,12 +14,18 @@ sharing states --> https://react.dev/learn/sharing-state-between-components
 HOOKS (Focus on useState, useEffect and useContext) --> https://react.dev/reference/react
 life cycles -->https://react.dev/learn/lifecycle-of-reactive-effects
 
+# First Part of the Task
+
 While reading I want you to start practicing what you are reading therefore, start creating the first page which is the login page.
 React Components:
 1- input field --> this input takes props value such as type, placeholder.
 2- button --> thinking of our project, we only have one button thus it wont take any props
 
 for redirecting please use react router https://reactrouter.com/en/main
+
+# Second part of the task:
+
+- Creating the pokemon page according to the JS requirements
 
 ###################################################################################
 
