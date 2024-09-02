@@ -46,7 +46,7 @@ Completed: will only show the TODO items that are completed currently, do not do
 2- We will create the textfield component and the Add button:
 
 - This component should be present on all 3 tabs and it should be ONE component only.
-- If the user clicked the button and the textfield is empty, show an error message and do not add change the TODO list array
+- If the user clicked the button and the textfield is empty, show an error message and do not change the TODO list array
 
 We will complete the rest once the above is done.
 
