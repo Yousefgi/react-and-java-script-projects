@@ -9,7 +9,7 @@ difference between promises and async/await: https://medium.com/version-1/differ
 ○ Browser DevTools: https://www.youtube.com/watch?v=x4q86IjJFag
 
 ● Best practices
-○ KISS, YAGNI, DRY, SOLID: https://www.youtube.com/watch?v=0onAkQAE7AY
+○ KISS, YAGNI, DRY, SOLID: https://www.youtube.com/watch?v=8kpEYUmiCJQ
 ○ JavaScript Best Practices and Naming Conventions: https://www.youtube.com/watch?v=RMN_bkZ1KM0
 ○ clean code practices: https://dev.to/favourmark05/writing-clean-code-best-practices-and-principles-3amh
 
