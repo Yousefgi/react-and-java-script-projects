@@ -29,8 +29,9 @@ for redirecting please use react router https://reactrouter.com/en/main
 
 ###################################################################################
 
-TODO List Task:
-for this task, you will be using localStorage to keep track of your todo list array. you will start with an empty list. the todo item will be an object consist of the following:
+# TODO List Task:
+
+for this task, you will be using localStorage and useContext hook to keep track of your todo list array. you will start with an empty list. the todo item will be an object consist of the following:
 taskId:string (make it a random numeric string),
 taskName:string,
 completed : boolean,
@@ -48,7 +49,16 @@ Completed: will only show the TODO items that are completed currently, do not do
 - This component should be present on all 3 tabs and it should be ONE component only.
 - If the user clicked the button and the textfield is empty, show an error message and do not change the TODO list array
 
-We will complete the rest once the above is done.
+###################################################################################
+
+# Online Quiz Task:
+
+for this task, we will use Open Trivia DB API to create a quiz game, where the user will be represented with some questions and their answers, user will need to choose one answer then go to the next question till finishing the quiz, upon finishing, the user can hit submit and see their final score, plus being able to go and see what questions where wrong.
+
+NOTES:
+1- create the necessary components as you see fit
+2- use useContext hook
+3- use the following API to get list of questions "https://opentdb.com/api.php?amount=10&category=23&difficulty=easy"
 
 #####################################################################
 
