@@ -1,2 +1,11 @@
-using the following link, fix the UI to match img UI using CSS only.
+Task 1: using the following link, fix the UI to match target-image.png UI using CSS only.
 http://jsbin.com/zavagivivo/edit?html,css,output
+
+Task 2: written in t2.png
+
+Task 3: Create a button that glows with a pulsing effect when interacted with. It should use an infinite animation loop instead of just a transition.
+
+
+NOTES:
+1- you will be asked to explain the codes written
+2- you will be asked about the concepts learned
