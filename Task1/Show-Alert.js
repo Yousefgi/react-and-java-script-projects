@@ -33,6 +33,7 @@ function showAlert(event){
     else {
         if (emailInput.value !== "yousef@gmail.com" && !(emailInput.value.trim() === "")) {
             emailValidation.textContent = "*The email not valid";
+            emailAlert.textContent = "";
             event.preventDefault();
         } else {
             emailAlert.textContent = "";
