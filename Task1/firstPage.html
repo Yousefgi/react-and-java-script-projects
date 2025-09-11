@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>First Page</title>
+    <link rel="stylesheet" href="style-page1.css">
+</head>
+<body>
+<div class="body">
+    <div class="container">
+        <div class="image">
+            <img src="welcome.png" alt="error">
+        </div>
+        <div class="flex form">
+            <h1>Login Page</h1>
+            <p style="margin-bottom: auto">* indicate‘s a required field</p>
+            <form action="secondPage.html">
+
+                <label class="displayBlock" for="email" style="margin-bottom: 5px ; font-size: 20px">Email *</label>
+                <p class="alert-massage" style="color: red; font-size: 14px"></p>
+                <label class="displayBlock" style="margin-bottom: 45px">
+                    <input type="email" id="email" class="input" placeholder="example@email.com" >
+                </label>
+
+                <label class="displayBlock" for="password" style="margin-bottom: 5px ; font-size: 20px">Password *</label>
+                <p class="alert-massage" style="color: red; font-size: 14px"></p>
+                <label class="displayBlock" style="margin-bottom: 60px">
+                    <input type="password" id="password" class="input" placeholder="Enter your Password" >
+                </label>
+
+                <label class="check">
+                    <input type="checkbox"><span style=" font-size: 19px;">Remember Me</span>
+                </label>
+
+                <button class="btn" type="submit" onclick="showAlert(event)">Login</button>
+                <p id="alert" style="color: red; font-size: 14px ; margin-bottom: 10px; margin-top: 10px"></p>
+
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+<script>
+    function showAlert(event){
+        const input=document.getElementsByClassName('input');
+        const alertMassage=document.getElementsByClassName('alert-massage');
+        const alertBoth=document.getElementById('alert');
+
+        if(input[0].value.trim()===""&&input[1].value.trim()===""){
+            alertMassage[0].textContent="This Field is required";
+            alertMassage[1].textContent="This Field is required";
+            alertBoth.textContent="One or more required field(s) are missing";
+            event.preventDefault();
+        }
+        else if(input[0].value.trim()===""&&!(input[1].value.trim()==="")){
+            alertMassage[0].textContent="This Field is required";
+            alertMassage[1].textContent="";
+            alertBoth.textContent="One or more required field(s) are missing";
+            event.preventDefault();
+        }
+        else if(!(input[0].value.trim()==="")&&input[1].value.trim()===""){
+            alertMassage[0].textContent="";
+            alertMassage[1].textContent="This Field is required";
+            alertBoth.textContent="One or more required field(s) are missing";
+            event.preventDefault();
+        }
+        else{
+            alertMassage[0].textContent="";
+            alertMassage[1].textContent="";
+            alertBoth.textContent="";
+        }
+
+    }
+</script>
+</html>
