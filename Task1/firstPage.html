@@ -8,15 +8,16 @@
 <body>
 <div class="body">
     <div class="container">
-        <div class="image">
+        <div class="containerOfImg">
             <img src="welcome.png" alt="error">
         </div>
-        <div class="flex form">
+        <div class="flex containerOfForm">
             <h1>Login Page</h1>
             <p style="margin-bottom: auto">* indicate‘s a required field</p>
             <form action="secondPage.html">
 
                 <label class="displayBlock" for="email" style="margin-bottom: 5px ; font-size: 20px">Email *</label>
+                <p class="alert-massage" style="color: red; font-size: 14px"></p>
                 <p class="alert-massage" style="color: red; font-size: 14px"></p>
                 <label class="displayBlock" style="margin-bottom: 45px">
                     <input type="email" id="email" class="input" placeholder="example@email.com" >
@@ -40,36 +41,6 @@
     </div>
 </div>
 </body>
-<script>
-    function showAlert(event){
-        const input=document.getElementsByClassName('input');
-        const alertMassage=document.getElementsByClassName('alert-massage');
-        const alertBoth=document.getElementById('alert');
-
-        if(input[0].value.trim()===""&&input[1].value.trim()===""){
-            alertMassage[0].textContent="This Field is required";
-            alertMassage[1].textContent="This Field is required";
-            alertBoth.textContent="One or more required field(s) are missing";
-            event.preventDefault();
-        }
-        else if(input[0].value.trim()===""&&!(input[1].value.trim()==="")){
-            alertMassage[0].textContent="This Field is required";
-            alertMassage[1].textContent="";
-            alertBoth.textContent="One or more required field(s) are missing";
-            event.preventDefault();
-        }
-        else if(!(input[0].value.trim()==="")&&input[1].value.trim()===""){
-            alertMassage[0].textContent="";
-            alertMassage[1].textContent="This Field is required";
-            alertBoth.textContent="One or more required field(s) are missing";
-            event.preventDefault();
-        }
-        else{
-            alertMassage[0].textContent="";
-            alertMassage[1].textContent="";
-            alertBoth.textContent="";
-        }
-
-    }
+<script src="Show-Alert.js">
 </script>
 </html>
