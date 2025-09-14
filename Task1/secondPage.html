@@ -3,8 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <title>secondPage</title>
+    <link rel="stylesheet" href="Style-Page2.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
-<h1>This page is the second page of this task and its not built yet</h1>
+<div class="main-container">
+    <div class="poke-api flex">
+        <img src="poke-api-img.svg" alt="err" class="poke-api-img">
+    </div>
+    <div class="search flex" style="flex-direction: column" id="search">
+        <label>
+            <input id="poke-input" class="poke-search-input margin-top" type="text" placeholder="Search Pokemon">
+        </label>
+        <p class="paragraph1">Use this input to search for any pokemon. In an instant.</p>
+    </div>
+    <div id="popup-container">
+
+    </div>
+    <div class="card-container">
+        <h1 class="h1">Filter By Type:</h1>
+        <div style="display: flex">
+        <div class="types-container">
+            <button class="btn-same" id="btn1" style="background: #dddddd">Normal</button>
+            <button class="btn-same" id="btn2" style="background: green">Grass</button>
+            <button class="btn-same" id="btn3" style="background: orange">Fire</button>
+            <button class="btn-same" id="btn4" style="background: dodgerblue">Water</button>
+            <button class="btn-same" id="btn5" style="background: darkolivegreen">Bug</button>
+            <button class="btn-same" id="btn6" style="background: yellow">Eleotric</button>
+            <button class="btn-same" id="btn7" style="background: darkgoldenrod">Rock</button>
+            <button class="btn-same" id="btn8" style="background: purple">Ghost</button>
+            <button class="btn-same margin-top" id="btn9" style="background: mediumpurple">Poison</button>
+            <button class="btn-same margin-top" id="btn10" style="background: palevioletred">Psyohic</button>
+            <button class="btn-same margin-top" id="btn11" style="background: orangered">Fighting</button>
+            <button class="btn-same margin-top" id="btn12" style="background: #97B00A ">Ground</button>
+            <button class="btn-same margin-top" id="btn13" style="background: #CE167E">Dragon</button>
+            <button class="btn-same margin-top" id="btn14" style="background: black">Reset</button>
+        </div>
+        <div class="Dropdown" style="margin-left: 50vh">
+            <label>
+                <select class="select">
+                    <option>ID ASC</option>
+                    <option>ID DSC</option>
+                    <option>Base Experience ASC</option>
+                    <option>Base Experience DSC</option>
+                </select>
+            </label>
+        </div>
+    </div>
+        <ol id="pokemon-list" style="margin-top: 50px">
+
+        </ol>
+    </div>
+</div>
+<div class="loader-container flex" id="api-loader">
+    <div class="loader"></div>
+    <p class="para-loader">Sending API request.. This may take 2-3 seconds..</p>
+</div>
+<script src="Page2.js"></script>
 </body>
+
 </html>

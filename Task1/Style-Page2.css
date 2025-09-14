@@ -1,0 +1,202 @@
+body{
+    font-family: cursive;
+    margin: 0;
+}
+
+.flex{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.poke-api-img{
+    margin-top: 15px;
+    width: 50vh;
+    height: 15vh;
+}
+
+.search{
+    padding: 10px;
+    margin: 70px;
+    background: #3A393B;
+}
+
+.margin-top{
+    margin-top: 70px;
+}
+
+.poke-search-input{
+    padding: 15px;
+    font-size: 20px;
+    color: #818181;
+    display: block;
+    border: none;
+    border-radius: 10px;
+}
+
+.paragraph1{
+    font-size: 13px;
+    color: white;
+}
+
+.poke-search-input:focus{
+    border-color: aqua;
+  box-shadow: 0 0 3px 5px #525054;
+
+}
+
+.card-container{
+    margin: 70px;
+}
+
+.h1{
+    color: rgb(143, 140, 148);
+}
+
+.types-container{
+   display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.margin-top{
+    margin-top: 20px;
+}
+
+.select{
+    padding: 20px;
+    font-size: 20px;
+    background: #3A393B;
+    color: white;
+    border-radius: 8px;
+    border: none;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 100px;
+    max-width: 150px;
+}
+
+.btn-same{
+    cursor: pointer;
+    margin-right: 15px;
+    border: none;
+    padding: 5px 20px 5px 20px;
+    color: white;
+    border-radius: 15px;
+}
+
+li{
+    list-style: none;
+}
+
+.pokemon-img{
+    width: -webkit-fill-available;
+    border-radius: 10px;
+    background: #dddddd;
+}
+
+.card{
+    margin-bottom: 30px;
+    width: 60%;
+    color: black;
+    border: #E6EDE4;
+}
+
+.card:hover{
+    box-shadow: 0px 30px 18px -8px rgba(0, 0, 0,0.1);
+    transform: scale(1.10, 1.10);
+}
+
+#pokemon-list{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px, 1fr));
+}
+
+ul li{
+    list-style-type: circle;
+}
+.container-popup{
+    background: #9F9AE7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.card-popup{
+    margin: 80px 0;
+    border-radius: 5px;
+    background: #E6EDE4;
+    width: 25%;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15),
+    0 4px 10px rgba(0, 0, 0, 0.1) inset;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.inline-block{
+    display: inline-block;
+}
+.popup-name{
+    display: flex;
+    color: white;
+    padding: 10px;
+    justify-content: center;
+    align-items: center;
+    background: #6c63ff;
+    border-radius: 10px;
+    width: 80%;
+}
+.popup-img{
+    width: 100%;
+    height: auto;
+}
+.ol-status{
+    text-align: center;
+}
+.ol-status-value{
+    color: #6c63ff;
+}
+.popup-chara{
+    padding: 10px;
+    border: #CECBF0 3px solid;
+    margin: 10px 40px;
+}
+#popup{
+    position: fixed;
+    top: 0;
+    left:0;
+    height:100%;
+}
+.close-btn{
+    padding: 15px;
+    border: none;
+    color: white;
+    background: #6c63ff;
+    border-radius: 10px;
+    margin-right: 20px;
+}
+.close-btn:hover{
+    background: blueviolet;
+    cursor: pointer;
+}
+.loader-container{
+    flex-direction: column;
+}
+.loader {
+    width: 48px;
+    height: 48px;
+    border: 5px solid #FFF;
+    border-bottom-color: #5548E9;
+    border-radius: 50%;
+    display: inline-block;
+    box-sizing: border-box;
+    animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
