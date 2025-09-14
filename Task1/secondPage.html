@@ -12,10 +12,16 @@
         <img src="poke-api-img.svg" alt="err" class="poke-api-img">
     </div>
     <div class="search flex" style="flex-direction: column" id="search">
+        <button class="filter-btn" onclick="filterBtn()">
+            Filter Strength
+        </button>
         <label>
             <input id="poke-input" class="poke-search-input margin-top" type="text" placeholder="Search Pokemon">
         </label>
         <p class="paragraph1">Use this input to search for any pokemon. In an instant.</p>
+        <button class="filter-btn" onclick="resetBtn()">
+            Reset
+        </button>
     </div>
     <div id="popup-container">
 

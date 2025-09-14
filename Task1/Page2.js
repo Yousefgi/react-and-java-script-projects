@@ -26,6 +26,9 @@ function fetchPokemon(){
 
             promises.push(fetch(url)
                 .then((response) => {
+                    if (!response.ok) {
+                        throw new Error(`Fail in get pokemon list! status: ${response.status}`);
+                    }
                     return response.json()
                 }));
         }
@@ -36,8 +39,15 @@ function fetchPokemon(){
                 id: data.value.id,
                 name:data.value.name,
                 image:data.value.sprites['front_default'],
+                baseExperience:data.value.base_experience,
                 type:data.value.types.map((tybe)=>
-                tybe.type.name)
+                tybe.type.name),
+                hp:data.value.stats[0].base_stat,
+                attack:data.value.stats[1].base_stat,
+                defence:data.value.stats[2].base_stat,
+                specialAttack:data.value.stats[3].base_stat,
+                specialDefence:data.value.stats[4].base_stat,
+                speed:data.value.stats[5].base_stat
         }));
 
         allPokemon.sort((a,b)=>a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
@@ -52,12 +62,13 @@ function displayPokemon(pokemon){
         <img class="pokemon-img" src="${onePokemon.image}" alt='err'/>
         <h3 class="pok-name">${onePokemon.name}</h3>
         <p class="poke-id">#${onePokemon.id}</p>
-        <!--
+        <p class="poke-id">base exp:${onePokemon.baseExperience}</p>
+       
         <ul>
-            <li></li>
-            <li></li>
+            <li>${onePokemon.type[0]}</li>
+            <li>${onePokemon.type[1]}</li>
         </ul>
-    -->
+    
 `
     )
         .join("");
@@ -76,17 +87,25 @@ function filterPokemon(value){
    }
 
 }
+function filterBtn(){
+    allPokemon.sort((a,b)=>b.baseExperience-a.baseExperience);
+    displayPokemon(allPokemon);
+}
+function resetBtn(){
+    fetchPokemon();
+}
 
 pokeSearch.addEventListener('input',function(event){
     const value=pokeSearch.value.toLowerCase().trim();
     filterPokemon(value);
 })
 
+function searchPokemon(id){
+    return allPokemon.find(pokemon => pokemon.id === id);
+}
 async function selectPokemon(id){
 
-    const api=`https://pokeapi.co/api/v2/pokemon/${id}`;
-    const response=await fetch(api);
-    const pokemonWithId=await response.json();
+    const pokemonWithId=searchPokemon(id);
     pokemonPopup(pokemonWithId);
 }
 function pokemonPopup(pokemonWithId){
@@ -94,9 +113,9 @@ function pokemonPopup(pokemonWithId){
     search.style.marginBottom='0px';
     popupContainer.innerHTML=`
    <div class="container-popup flex" id="popup" onclick="closePopup()" style="z-index: 9999">
-         <div class="card-popup">
-             <div class="flex">
-                <img class="popup-img" src="${pokemonWithId.sprites['front_default']}" alt="err">
+         <div class="card-popup" onclick="event.stopPropagation()">
+             <div class="flex ">
+                <img class="popup-img" src="${pokemonWithId.image}" alt="err">
              </div>
        
              <div class="flex">
@@ -116,12 +135,12 @@ function pokemonPopup(pokemonWithId){
                        <li>SPEED</li>
                 </ol>
                 <ol class="ol-status-value inline-block">
-                    <li>${pokemonWithId.stats[0].base_stat}</li>
-                    <li>${pokemonWithId.stats[1].base_stat}</li>
-                    <li>${pokemonWithId.stats[2].base_stat}</li>
-                    <li>${pokemonWithId.stats[3].base_stat}</li>
-                    <li>${pokemonWithId.stats[4].base_stat}</li>
-                    <li>${pokemonWithId.stats[5].base_stat}</li>
+                    <li>${pokemonWithId.hp}</li>
+                    <li>${pokemonWithId.attack}</li>
+                    <li>${pokemonWithId.defence}</li>
+                    <li>${pokemonWithId.specialAttack}</li>
+                    <li>${pokemonWithId.specialDefence}</li>
+                    <li>${pokemonWithId.speed}</li>
                 </ol>
             </div>
          </div>
