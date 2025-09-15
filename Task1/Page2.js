@@ -5,15 +5,20 @@ const apiLoader=document.getElementById('api-loader');
 const pokeSearch=document.getElementById('poke-input');
 const pokeNotExist=document.getElementById('poke-not-exist');
 let allPokemon=[];
+let filteredPokemon=[];
 
-
-function showLoading(){
+//Show The Loader waiting the Response From Api
+const showLoading=()=>{
     apiLoader.style.display="flex";
 }
-function hideLoading(){
+
+//Hide The Loader Once The Response Come
+const hideLoading=()=>{
     apiLoader.style.display="none";
 }
-function fetchPokemon(){
+
+//Get The Pokemons From Api
+const fetchPokemon=()=>{
     showLoading();
     const maxPokemon=1010;
     const duplicateId=new Set();
@@ -50,12 +55,21 @@ function fetchPokemon(){
                 speed:data.value.stats[5].base_stat
         }));
 
-        allPokemon.sort((a,b)=>a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+        sortAlphabeticallyPokemon(allPokemon);
         displayPokemon(allPokemon);
         hideLoading();
     })
 }
-function displayPokemon(pokemon){
+//Sort The all pokemon alphabetically
+const sortAlphabeticallyPokemon=(allPokemon)=>{
+    allPokemon.sort((a,b)=>a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+}
+//Sort Strength Pokemon
+const sortStrength=(allPokemon)=>{
+    return allPokemon.sort((a,b)=>b.baseExperience-a.baseExperience);
+}
+// Show the Pokemon on page
+const displayPokemon=(pokemon)=>{
 
     pokemonList.innerHTML=pokemon.map(onePokemon => `
     <li class="card" style="margin-top: 5px;" onclick="selectPokemon(${onePokemon.id})">
@@ -65,8 +79,8 @@ function displayPokemon(pokemon){
         <p class="poke-id">base exp:${onePokemon.baseExperience}</p>
        
         <ul>
-            <li>${onePokemon.type[0]}</li>
-            <li>${onePokemon.type[1]}</li>
+            ${onePokemon.type[0]?`<li>${onePokemon.type[0]}</li>`:""}
+            ${onePokemon.type[1]?`<li>${onePokemon.type[1]}</li>`:""}
         </ul>
     
 `
@@ -76,7 +90,8 @@ function displayPokemon(pokemon){
 }
 fetchPokemon();
 
-function filterPokemon(value){
+// Filter The Pokemon when searching
+const filterPokemon=(value)=>{
    const filteredPokemon=allPokemon.filter(onePokemon=>onePokemon.name.toLowerCase().includes(value.toLowerCase()));
    if(filteredPokemon.length !== 0){
        displayPokemon(filteredPokemon);
@@ -87,28 +102,34 @@ function filterPokemon(value){
    }
 
 }
-function filterBtn(){
-    allPokemon.sort((a,b)=>b.baseExperience-a.baseExperience);
+// Filter The pokemon from strengths to weakness
+const filterStrengthBtn=()=>{
+   filteredPokemon= sortStrength(allPokemon);
     displayPokemon(allPokemon);
 }
-function resetBtn(){
-    fetchPokemon();
+// Reset The Pokemon filtered alphabetically
+const resetBtn=()=>{
+    filteredPokemon= sortStrength(allPokemon);
+    sortAlphabeticallyPokemon(filteredPokemon);
+    displayPokemon(filteredPokemon);
 }
 
-pokeSearch.addEventListener('input',function(event){
+pokeSearch.addEventListener('input',(event)=>{
     const value=pokeSearch.value.toLowerCase().trim();
     filterPokemon(value);
 })
-
-function searchPokemon(id){
+// Search a specific Pokemon
+const searchPokemon=(id)=> {
     return allPokemon.find(pokemon => pokemon.id === id);
 }
-async function selectPokemon(id){
+// Select a Specific Pokemon
+const selectPokemon=(id)=>{
 
     const pokemonWithId=searchPokemon(id);
     pokemonPopup(pokemonWithId);
 }
-function pokemonPopup(pokemonWithId){
+// creat Pokemon Popup and display on page
+const pokemonPopup=(pokemonWithId)=>{
     popupContainer.style.margin='0px';
     search.style.marginBottom='0px';
     popupContainer.innerHTML=`
@@ -147,8 +168,8 @@ function pokemonPopup(pokemonWithId){
        </div>
 </div>`+popupContainer.innerHTML;
 }
-
-function closePopup() {
+// Close Popup
+const closePopup=()=>{
     const popupElement = document.getElementById('popup');
     popupElement.parentElement.removeChild(popupElement);
 
