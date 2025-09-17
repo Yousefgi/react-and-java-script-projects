@@ -1,3 +1,4 @@
+
 const inputs=document.getElementsByClassName('input');
 const alertMassages=document.getElementsByClassName('alert-massage');
 const alertBoth=document.getElementById('alert');

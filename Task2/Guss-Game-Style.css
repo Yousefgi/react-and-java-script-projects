@@ -1,0 +1,102 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    padding: 0;
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    height: 100vh;
+    background: linear-gradient(to right, #2193b0, #6dd5ed);
+}
+.span-red{
+    color: red;
+    font-size: 50px;
+    font-weight: bold;
+    text-align: center;
+    margin-right: 5px;
+}
+.emoji-red{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.game-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.header{
+    margin-top: 10px;
+    color: #E6EDE4;
+    font-weight: bold;
+    font-size: 50px;
+    text-align: center;
+}
+.massage{
+    color: #E6EDE4;
+    font-weight: bold;
+    font-size: 30px;
+    text-align: center;
+}
+.counter-massage{
+    margin-top: 150px;
+    color: #E6EDE4;
+    font-weight: bold;
+    font-size: 30px;
+    text-align: center;
+}
+.label-text-field{
+    margin-top: 70px;
+    color: #E6EDE4;
+    font-weight: bold;
+    font-size: 20px;
+    text-align: center;
+}
+.button-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}
+.play-again-button,.guess-button{
+    border: none;
+    outline: none;
+    color:#E6EDE4;
+    background: orange;
+    font-weight: bold;
+    padding: 20px;
+    font-size: 25px;
+    text-align: center;
+    border-radius: 25px;
+    transition: background 0.5s;
+}
+.play-again-button:hover,.guess-button:hover{
+    background: darkgoldenrod;
+    cursor: pointer;
+}
+.play-again-button{
+    display: none;
+}
+.guess-button{
+    display: block;
+}
+.text-input{
+    border: none;
+    outline: none;
+    color: black;
+    border-radius: 4px;
+    width:40px;
+    margin-right: 5px;
+    height: 6vh;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.text-input:focus{
+    box-shadow: 0 0 8px 2px rgba(255, 165, 0, 0.7);
+    border-color: aqua;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}

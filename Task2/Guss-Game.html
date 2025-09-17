@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <title>Guss Game</title>
+    <link rel="stylesheet" href="Guss-Game-Style.css">
+</head>
+<body>
+<div class="game-container">
+    <h1 class="header">Guess the Word Game</h1>
+    <div class="massage-container">
+        <p class="massage" id="massage"></p>
+        <p class="emoji" id="emoji"></p>
+        <p class="counter-massage">You are on your <span id="counter">0</span>th guess</p>
+    </div>
+    <div class="text-field-container">
+        <p class="label-text-field">Type One Letter in each field:</p>
+        <div class="text-field" id="text-field"></div>
+    </div>
+    <div class="button-container">
+        <button class="guess-button" id="guess-button">
+            Guess!
+        </button>
+        <button class="play-again-button" id="play-again-button">
+            Play Again
+        </button>
+
+    </div>
+
+</div>
+<script src="dist/index.js" type="module"></script>
+
+</body>
+</html>
