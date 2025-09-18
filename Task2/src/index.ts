@@ -6,6 +6,10 @@ const playAgainBtn=document.getElementById("play-again-button") as HTMLElement;
 const counterSpan=document.getElementById("counter") as HTMLElement;
 let randomWord:string="";
 let counter:number=0;
+let counterWords:string[]=[
+    "first","second","third","fourth","fifth",
+    "sixth","seventh","eight","ninth","tenth"
+];
 const readRandomWord = async ():Promise<string>=> {
    const response = await fetch("dictionary.txt");
    const data =  await response.text();
@@ -17,7 +21,7 @@ const readRandomWord = async ():Promise<string>=> {
 }
 
 await readRandomWord().then(words => {randomWord=words.trim();});
-
+console.log(randomWord);
 const  insertEmoji= ():void=>{
     emoji.innerHTML="";
     for(let i=0;i<randomWord.length;i++){
@@ -34,6 +38,11 @@ const insertTextField= ():void=>{
     for(let i=0;i<randomWord.length;i++){
         const textF=document.createElement("input");
         textF.maxLength=1;
+
+        textF.addEventListener("input",()=>{
+            textF.value = textF.value.replace(/[^a-zA-Z]/g, "").toLowerCase();
+        })
+
         textField.appendChild(textF);
         textF.classList.add("text-input");
     }
@@ -73,13 +82,14 @@ guessBtn.addEventListener("click", (event)=> {
     }
 
     counter++;
-    counterSpan.textContent = counter.toString();
+    counterSpan.textContent = counterWords[counter-1]??`${counter}th`;
 
     for (let i = 0; i < randomWord.length; i++) {
         if (guessWord[i] === randomWord[i]) {
             allSpans[i]!.textContent = randomWord[i]!.toUpperCase();
             correctLetters++;
         } else if (randomWord.includes(guessWord[i]!)) {
+            if(!correctButNotInPlace.includes(guessWord[i]!))
             correctButNotInPlace.push(guessWord[i]!);
         }
     }
@@ -95,7 +105,7 @@ guessBtn.addEventListener("click", (event)=> {
     const wordInSpan: string = allSpans.map(text => text.textContent).join("").toLowerCase();
     if (wordInSpan == randomWord) {
         console.log(wordInSpan);
-        massage.textContent = `Well Done, you have guessed the word in ${counter}th guesses, Can you do better? PLAY AGAIN!`;
+        massage.textContent = `Well Done, you have guessed the word in ${counter} guesses, Can you do better? PLAY AGAIN!`;
         playAgainBtn.style.display = "block";
         guessBtn.style.display = "none";
     }

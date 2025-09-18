@@ -6,6 +6,10 @@ const playAgainBtn = document.getElementById("play-again-button");
 const counterSpan = document.getElementById("counter");
 let randomWord = "";
 let counter = 0;
+let counterWords = [
+    "first", "second", "third", "fourth", "fifth",
+    "sixth", "seventh", "eight", "ninth", "tenth"
+];
 const readRandomWord = async () => {
     const response = await fetch("dictionary.txt");
     const data = await response.text();
@@ -16,6 +20,7 @@ const readRandomWord = async () => {
     return words[Math.floor(Math.random() * words.length)];
 };
 await readRandomWord().then(words => { randomWord = words.trim(); });
+console.log(randomWord);
 const insertEmoji = () => {
     emoji.innerHTML = "";
     for (let i = 0; i < randomWord.length; i++) {
@@ -31,6 +36,9 @@ const insertTextField = () => {
     for (let i = 0; i < randomWord.length; i++) {
         const textF = document.createElement("input");
         textF.maxLength = 1;
+        textF.addEventListener("input", () => {
+            textF.value = textF.value.replace(/[^a-zA-Z]/g, "").toLowerCase();
+        });
         textField.appendChild(textF);
         textF.classList.add("text-input");
     }
@@ -63,14 +71,15 @@ guessBtn.addEventListener("click", (event) => {
         return;
     }
     counter++;
-    counterSpan.textContent = counter.toString();
+    counterSpan.textContent = counterWords[counter - 1] ?? `${counter}th`;
     for (let i = 0; i < randomWord.length; i++) {
         if (guessWord[i] === randomWord[i]) {
             allSpans[i].textContent = randomWord[i].toUpperCase();
             correctLetters++;
         }
         else if (randomWord.includes(guessWord[i])) {
-            correctButNotInPlace.push(guessWord[i]);
+            if (!correctButNotInPlace.includes(guessWord[i]))
+                correctButNotInPlace.push(guessWord[i]);
         }
     }
     if (correctLetters === 0 && correctButNotInPlace.length == 0) {
@@ -85,7 +94,7 @@ guessBtn.addEventListener("click", (event) => {
     const wordInSpan = allSpans.map(text => text.textContent).join("").toLowerCase();
     if (wordInSpan == randomWord) {
         console.log(wordInSpan);
-        massage.textContent = `Well Done, you have guessed the word in ${counter}th guesses, Can you do better? PLAY AGAIN!`;
+        massage.textContent = `Well Done, you have guessed the word in ${counter} guesses, Can you do better? PLAY AGAIN!`;
         playAgainBtn.style.display = "block";
         guessBtn.style.display = "none";
     }
