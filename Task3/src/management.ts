@@ -37,6 +37,8 @@ nameAndDepartment=JSON.parse(<string>localStorage.getItem("employees")||"[]");
 const renderPage=(page:number)=>{
     if(nameAndDepartment.length>6){
         pagination.style.display="block";
+    }else{
+        pagination.style.display="none";
     }
     const start=(page-1)*employeePerPage;
     const end=start+employeePerPage;

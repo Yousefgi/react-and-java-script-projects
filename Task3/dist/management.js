@@ -26,6 +26,9 @@ const renderPage = (page) => {
     if (nameAndDepartment.length > 6) {
         pagination.style.display = "block";
     }
+    else {
+        pagination.style.display = "none";
+    }
     const start = (page - 1) * employeePerPage;
     const end = start + employeePerPage;
     const pageEmployees = nameAndDepartment.slice(start, end);
