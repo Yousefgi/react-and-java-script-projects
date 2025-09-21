@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <title>employee-management-system</title>
+    <link rel="stylesheet" href="management-style.css">
+</head>
+<body>
+<div class="main-container flex">
+    <div class="add-employee-div flex">
+        <h1 class="title">Employee Database Management System</h1>
+        <div class="add-form-container flex">
+            <h3 class="add-em">Add Employee</h3>
+            <form class="add-employee-form flex">
+                <label>
+                    <input type="text" class="add-employee" id="name-input" placeholder="Name">
+                </label>
+                <p class="error" id="error-message-name"></p>
+                <label>
+                    <input type="number" class="add-employee" id="age-input" placeholder="Age">
+                </label>
+                <p class="error" id="error-message-age"></p>
+                <label>
+                    <input type="email" class="add-employee" id="email-input" placeholder="Email">
+                </label>
+                <p class="error" id="error-message-email"></p>
+                <label>
+                    <input type="text" class="add-employee" id="department-input" placeholder="Department">
+                </label>
+                <p class="error" id="error-message-department"></p>
+                <button type="button" class="add-employee-submit" id="submit-btn">Add Employee</button>
+                <p class="error" id="error-message-add"></p>
+            </form>
+        </div>
+    </div>
+    <div class="search-employee-div flex">
+        <h1 class="title" style="color: black">Search Employees</h1>
+        <form class="search-employee-form flex">
+            <label for="search-input"></label><input type="text" class="add-employee" id="search-input" placeholder="Search By Name Or Department">
+        </form>
+    </div>
+
+    <div class="employees-div flex">
+        <h1 class="title" style="color: black">Employee List</h1>
+        <table class="employees-table">
+            <thead>
+            <tr class="header">
+                <th>Name</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody id="employees-table-body">
+
+            </tbody>
+        </table>
+        <div class="pagination-div flex" id="pagination">
+            <button id="prev-btn" class="prev-btn">Previous</button>
+            <span class="page-number" id="page-num">1</span>
+            <button id="next-btn" class="next-btn">Next</button>
+        </div>
+        <p id="er-massage">The Employee Not Exist</p>
+    </div>
+</div>
+<script src="dist/management.js" type="module"></script>
+</body>
+</html>

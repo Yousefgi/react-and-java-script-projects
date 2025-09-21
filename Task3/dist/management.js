@@ -1,0 +1,235 @@
+const addEmployeeBtn = document.getElementById("submit-btn");
+const nameMassageError = document.getElementById("error-message-name");
+const emailMassageError = document.getElementById("error-message-email");
+const ageMassageError = document.getElementById("error-message-age");
+const departmentMassageError = document.getElementById("error-message-department");
+const nameInput = document.getElementById("name-input");
+const emailInput = document.getElementById("email-input");
+const ageInput = document.getElementById("age-input");
+const departmentInput = document.getElementById("department-input");
+const addMassageError = document.getElementById("error-message-add");
+const employeeTableBody = document.getElementById("employees-table-body");
+const searchInput = document.getElementById("search-input");
+const pageNumber = document.getElementById("page-num");
+const prevBtn = document.getElementById("prev-btn");
+const nextBtn = document.getElementById("next-btn");
+const pagination = document.getElementById("pagination");
+const erMessage = document.getElementById("er-massage");
+const employeePerPage = 6;
+let currentPage = 1;
+let rowEdit = null;
+let nameAndDepartment = [];
+pagination.style.display = "none";
+erMessage.style.display = "none";
+nameAndDepartment = JSON.parse(localStorage.getItem("employees") || "[]");
+const renderPage = (page) => {
+    if (nameAndDepartment.length > 6) {
+        pagination.style.display = "block";
+    }
+    const start = (page - 1) * employeePerPage;
+    const end = start + employeePerPage;
+    const pageEmployees = nameAndDepartment.slice(start, end);
+    employeeTableBody.innerHTML = pageEmployees.map(emp => `
+        <tr>
+          <td>${emp.name}</td>
+          <td>${emp.age}</td>
+          <td>${emp.email}</td>
+          <td>${emp.department}</td>
+          <td>
+            <button class="edit-btn" id="edit">Edit</button>
+            <button class="delete-btn" id="delete">Delet</button>
+          </td>
+        </tr>
+        `).join("");
+    pageNumber.innerText = page.toString();
+};
+prevBtn.addEventListener("click", () => {
+    prev();
+});
+nextBtn.addEventListener("click", () => {
+    nex();
+});
+const prev = () => {
+    if (currentPage > 1) {
+        currentPage--;
+        renderPage(currentPage);
+    }
+};
+const nex = () => {
+    if (currentPage < Math.ceil(nameAndDepartment.length / employeePerPage)) {
+        currentPage++;
+        renderPage(currentPage);
+    }
+};
+renderPage(1);
+const checkFillField = (event) => {
+    nameMassageError.textContent = "";
+    ageMassageError.textContent = "";
+    departmentMassageError.textContent = "";
+    emailMassageError.textContent = "";
+    let flag = true;
+    if (nameInput.value.trim() == "") {
+        nameMassageError.textContent = "Please enter employee name.";
+        flag = false;
+    }
+    if (emailInput.value.trim() == "") {
+        emailMassageError.textContent = "Please enter employee email.";
+        flag = false;
+    }
+    if (ageInput.value.trim() == "") {
+        ageMassageError.textContent = "Please enter employee age.";
+        flag = false;
+    }
+    if (departmentInput.value.trim() == "") {
+        departmentMassageError.textContent = "Please enter employee department.";
+        flag = false;
+    }
+    if (nameInput.value.trim() == "" || emailInput.value.trim() == "" || ageInput.value.trim() == "" || departmentInput.value.trim() == "") {
+        addMassageError.textContent = "One Or All Filed Are Missing.";
+        flag = false;
+    }
+    if (!flag) {
+        event.preventDefault();
+        return flag;
+    }
+    return flag;
+};
+addEmployeeBtn.addEventListener("click", (event) => {
+    if (checkFillField(event)) {
+        if (rowEdit) {
+            const columnEdit = rowEdit.querySelectorAll("td");
+            columnEdit[0].innerText = nameInput.value;
+            columnEdit[1].innerText = ageInput.value;
+            columnEdit[2].innerText = emailInput.value;
+            columnEdit[3].innerText = departmentInput.value;
+            const index = Array.from(employeeTableBody.children).indexOf(rowEdit);
+            nameAndDepartment[index] = {
+                name: nameInput.value,
+                age: ageInput.value,
+                email: emailInput.value,
+                department: departmentInput.value
+            };
+            storeEmployeeInLocalStorage();
+            rowEdit = null;
+        }
+        else {
+            nameAndDepartment.push({
+                name: nameInput.value,
+                age: ageInput.value,
+                email: emailInput.value,
+                department: departmentInput.value
+            });
+            storeEmployeeInLocalStorage();
+            renderPage(currentPage);
+        }
+        nameInput.value = "";
+        emailInput.value = "";
+        ageInput.value = "";
+        departmentInput.value = "";
+    }
+    else {
+        event.preventDefault();
+    }
+});
+searchInput.addEventListener("input", () => {
+    const value = searchInput.value;
+    const filteredEmployees = nameAndDepartment.filter((employee) => employee.name.toLowerCase().includes(value) ||
+        employee.department.toLowerCase().includes(value));
+    employeeTableBody.innerHTML = "";
+    filteredEmployees.forEach((emp) => {
+        const htmlString = `
+        <tr>
+          <td>${emp.name}</td>
+          <td>${emp.age}</td>
+          <td>${emp.email}</td>
+          <td>${emp.department}</td>
+          <td>
+            <button class="edit-btn" id="edit">Edit</button>
+            <button class="delete-btn" id="delete">Delet</button>
+          </td>
+        </tr>
+        `;
+        employeeTableBody.innerHTML += htmlString;
+    });
+    if (employeeTableBody.innerHTML.length > 0) {
+        erMessage.style.display = "none";
+    }
+    else {
+        erMessage.style.display = "block";
+        pagination.style.display = "none";
+    }
+});
+employeeTableBody.addEventListener("click", (event) => {
+    const target = event.target;
+    if (target.classList.contains("edit-btn")) {
+        rowEdit = target.closest("tr");
+        const columnEdit = rowEdit?.querySelectorAll("td");
+        const nameValue = columnEdit[0].innerText;
+        const emailValue = columnEdit[2].innerText;
+        const ageValue = columnEdit[1].innerText;
+        const departmentValue = columnEdit[3].innerText;
+        nameInput.value = nameValue;
+        emailInput.value = emailValue;
+        ageInput.value = ageValue;
+        departmentInput.value = departmentValue;
+    }
+    if (target.classList.contains("delete-btn")) {
+        const rowRemove = target.closest("tr");
+        const indexOfDelete = Array.from(employeeTableBody.children).indexOf(rowRemove);
+        if (rowRemove) {
+            rowRemove.remove();
+            nameAndDepartment.splice(indexOfDelete, 1);
+            storeEmployeeInLocalStorage();
+            renderPage(currentPage);
+        }
+        else
+            alert("row not exist");
+    }
+});
+const checkIfAllFill = () => {
+    if (nameInput.value.trim() !== "" && emailInput.value.trim() !== "" && ageInput.value.trim() !== "" && departmentInput.value.trim() !== "") {
+        addMassageError.textContent = "";
+    }
+};
+nameInput.addEventListener("input", () => {
+    checkIfAllFill();
+    if (nameInput.value.trim() !== "") {
+        nameMassageError.textContent = "";
+    }
+    else {
+        nameMassageError.textContent = "Please enter employee name.";
+    }
+});
+emailInput.addEventListener("input", () => {
+    checkIfAllFill();
+    if (emailInput.value.trim() !== "") {
+        emailMassageError.textContent = "";
+    }
+    else {
+        emailMassageError.textContent = "Please enter employee email.";
+    }
+});
+ageInput.addEventListener("input", () => {
+    checkIfAllFill();
+    if (ageInput.value.trim() !== "") {
+        ageMassageError.textContent = "";
+    }
+    else {
+        ageMassageError.textContent = "Please enter employee age.";
+    }
+});
+departmentInput.addEventListener("input", () => {
+    checkIfAllFill();
+    if (departmentInput.value.trim() !== "") {
+        departmentMassageError.textContent = "";
+    }
+    else {
+        departmentMassageError.textContent = "Please enter employee department.";
+    }
+});
+const storeEmployeeInLocalStorage = () => {
+    const employees = JSON.stringify(nameAndDepartment);
+    localStorage.setItem('employees', employees);
+};
+export {};
+//# sourceMappingURL=management.js.map
