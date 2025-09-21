@@ -4,10 +4,10 @@
     font-family: 'Cairo', sans-serif;
 }
 body{
-    background: Linear-gradient(to right, #ff512f, #f09819);
+    background: white;
 }
 .title{
-    color: white;
+    color:black;
     white-space: nowrap;
 }
 .add-em ,.title{
@@ -55,10 +55,10 @@ body{
     border: 1px solid #007bff;
 }
 .add-employee-submit,.next-btn,.prev-btn{
-    background: Linear-gradient(to right, #ff512f, #f09819);;
+    background: #CECBF0;
     border: none;
     outline: none;
-    color: white;
+    color: black;
     border-radius: 15px;
     font-size: 20px;
     margin-top: 10px;
@@ -67,7 +67,7 @@ body{
     cursor: pointer;
 }
 .add-employee-submit:hover{
-    background: Linear-gradient(to left, #ff512f, #f09819);
+    background:white;
 }
 .error{
     color: red;
@@ -143,10 +143,10 @@ tbody tr td{
     overflow-x: auto;
 }
 .next-btn:hover{
-    background: Linear-gradient(to left, #ff512f, #f09819);
+    background: white;
 }
 .prev-btn:hover{
-    background: Linear-gradient(to left, #ff512f, #f09819);
+    background: white;
 }
 .pagination-div span{
     margin: auto 13px;

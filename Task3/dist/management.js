@@ -23,8 +23,30 @@ pagination.style.display = "none";
 erMessage.style.display = "none";
 nameAndDepartment = JSON.parse(localStorage.getItem("employees") || "[]");
 const renderPage = (page) => {
+    if (nameAndDepartment.length == 0) {
+        erMessage.style.display = "block";
+        erMessage.textContent = "No Employee In The List";
+    }
+    else {
+        erMessage.style.display = "none";
+    }
+    if (page >= Math.ceil(nameAndDepartment.length / employeePerPage)) {
+        nextBtn.style.display = "none";
+    }
+    else {
+        nextBtn.style.display = "flex";
+    }
+    if (page == 1) {
+        prevBtn.style.display = "none";
+        console.log(page);
+    }
+    else {
+        prevBtn.style.display = "flex";
+    }
     if (nameAndDepartment.length > 6) {
-        pagination.style.display = "block";
+        pagination.style.display = "flex";
+    }
+    else if (nameAndDepartment.length == 0) {
     }
     else {
         pagination.style.display = "none";
@@ -75,7 +97,7 @@ const checkFillField = (event) => {
         nameMassageError.textContent = "Please enter employee name.";
         flag = false;
     }
-    if (emailInput.value.trim() == "") {
+    if (emailInput.value.trim() == "" || !(emailInput.value.includes("@"))) {
         emailMassageError.textContent = "Please enter employee email.";
         flag = false;
     }
@@ -202,6 +224,7 @@ const checkIfAllFill = () => {
 };
 nameInput.addEventListener("input", () => {
     checkIfAllFill();
+    nameInput.value = nameInput.value.replace(/[^a-zA-Z]/g, "");
     if (nameInput.value.trim() !== "") {
         nameMassageError.textContent = "";
     }
@@ -229,6 +252,7 @@ ageInput.addEventListener("input", () => {
 });
 departmentInput.addEventListener("input", () => {
     checkIfAllFill();
+    departmentInput.value = departmentInput.value.replace(/[^a-zA-Z]/g, "");
     if (departmentInput.value.trim() !== "") {
         departmentMassageError.textContent = "";
     }
