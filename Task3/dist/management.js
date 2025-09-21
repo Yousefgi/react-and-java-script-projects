@@ -54,18 +54,39 @@ const renderPage = (page) => {
     const start = (page - 1) * employeePerPage;
     const end = start + employeePerPage;
     const pageEmployees = nameAndDepartment.slice(start, end);
-    employeeTableBody.innerHTML = pageEmployees.map(emp => `
-        <tr>
-          <td>${emp.name}</td>
-          <td>${emp.age}</td>
-          <td>${emp.email}</td>
-          <td>${emp.department}</td>
-          <td>
-            <button class="edit-btn" id="edit">Edit</button>
-            <button class="delete-btn" id="delete">Delet</button>
-          </td>
-        </tr>
-        `).join("");
+    employeeTableBody.innerHTML = "";
+    pageEmployees.forEach((emp, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>${emp.name}</td>
+            <td>${emp.age}</td>
+            <td>${emp.email}</td>
+            <td>${emp.department}</td>
+            <td>
+                <button class="edit-btn">Edit</button>
+                <button class="delete-btn">Delete</button>
+            </td>
+        `;
+        row.querySelector(".edit-btn").addEventListener("click", () => {
+            rowEdit = row;
+            nameInput.value = emp.name;
+            ageInput.value = emp.age;
+            emailInput.value = emp.email;
+            departmentInput.value = emp.department;
+            addMassageError.textContent = "";
+            nameMassageError.textContent = "";
+            emailMassageError.textContent = "";
+            ageMassageError.textContent = "";
+            departmentMassageError.textContent = "";
+        });
+        row.querySelector(".delete-btn").addEventListener("click", () => {
+            const globalIndex = start + index;
+            nameAndDepartment.splice(globalIndex, 1);
+            storeEmployeeInLocalStorage();
+            renderPage(currentPage);
+        });
+        employeeTableBody.appendChild(row);
+    });
     pageNumber.innerText = page.toString();
 };
 prevBtn.addEventListener("click", () => {
@@ -185,38 +206,41 @@ searchInput.addEventListener("input", () => {
         pagination.style.display = "none";
     }
 });
-employeeTableBody.addEventListener("click", (event) => {
-    const target = event.target;
-    if (target.classList.contains("edit-btn")) {
-        rowEdit = target.closest("tr");
-        const columnEdit = rowEdit?.querySelectorAll("td");
-        const nameValue = columnEdit[0].innerText;
-        const emailValue = columnEdit[2].innerText;
-        const ageValue = columnEdit[1].innerText;
-        const departmentValue = columnEdit[3].innerText;
-        nameInput.value = nameValue;
-        emailInput.value = emailValue;
-        ageInput.value = ageValue;
-        departmentInput.value = departmentValue;
-        addMassageError.textContent = "";
-        nameMassageError.textContent = "";
-        emailMassageError.textContent = "";
-        ageMassageError.textContent = "";
-        departmentMassageError.textContent = "";
+/*employeeTableBody.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement;
+
+    if(target.classList.contains("edit-btn")){
+        rowEdit=target.closest("tr") as HTMLTableRowElement;
+        const columnEdit=rowEdit?.querySelectorAll("td")!;
+        const nameValue=columnEdit[0]!.innerText;
+        const emailValue=columnEdit[2]!.innerText;
+        const ageValue=columnEdit[1]!.innerText;
+        const departmentValue=columnEdit[3]!.innerText;
+
+        nameInput.value=nameValue;
+        emailInput.value=emailValue;
+        ageInput.value=ageValue;
+        departmentInput.value=departmentValue;
+
+        addMassageError.textContent="";
+        nameMassageError.textContent="";
+        emailMassageError.textContent="";
+        ageMassageError.textContent="";
+        departmentMassageError.textContent="";
+
     }
-    if (target.classList.contains("delete-btn")) {
-        const rowRemove = target.closest("tr");
-        const indexOfDelete = Array.from(employeeTableBody.children).indexOf(rowRemove);
-        if (rowRemove) {
+    if(target.classList.contains("delete-btn")){
+        const rowRemove=target.closest("tr")!;
+        const indexOfDelete=Array.from(employeeTableBody.children).indexOf(rowRemove);
+        if(rowRemove){
             rowRemove.remove();
             nameAndDepartment.splice(indexOfDelete, 1);
             storeEmployeeInLocalStorage();
             renderPage(currentPage);
-        }
-        else
-            alert("row not exist");
+        }else alert("row not exist");
     }
-});
+})
+*/
 const checkIfAllFill = () => {
     if (nameInput.value.trim() !== "" && emailInput.value.trim() !== "" && ageInput.value.trim() !== "" && departmentInput.value.trim() !== "") {
         addMassageError.textContent = "";

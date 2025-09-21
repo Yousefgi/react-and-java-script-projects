@@ -63,27 +63,53 @@ const renderPage=(page:number)=>{
     }else {
         pagination.style.display="none";
     }
-    const start=(page-1)*employeePerPage;
-    const end=start+employeePerPage;
-    const pageEmployees=nameAndDepartment.slice(start,end);
+    const start = (page - 1) * employeePerPage;
+    const end = start + employeePerPage;
+    const pageEmployees = nameAndDepartment.slice(start, end);
 
-    employeeTableBody.innerHTML=pageEmployees.map(emp=>
-        `
-        <tr>
-          <td>${emp.name}</td>
-          <td>${emp.age}</td>
-          <td>${emp.email}</td>
-          <td>${emp.department}</td>
-          <td>
-            <button class="edit-btn" id="edit">Edit</button>
-            <button class="delete-btn" id="delete">Delet</button>
-          </td>
-        </tr>
-        `
-    ).join("");
-    pageNumber.innerText=page.toString();
+    employeeTableBody.innerHTML = "";
+
+    pageEmployees.forEach((emp, index) => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${emp.name}</td>
+            <td>${emp.age}</td>
+            <td>${emp.email}</td>
+            <td>${emp.department}</td>
+            <td>
+                <button class="edit-btn">Edit</button>
+                <button class="delete-btn">Delete</button>
+            </td>
+        `;
 
 
+        row.querySelector(".edit-btn")!.addEventListener("click", () => {
+            rowEdit = row;
+            nameInput.value = emp.name;
+            ageInput.value = emp.age;
+            emailInput.value = emp.email;
+            departmentInput.value = emp.department;
+
+            addMassageError.textContent = "";
+            nameMassageError.textContent = "";
+            emailMassageError.textContent = "";
+            ageMassageError.textContent = "";
+            departmentMassageError.textContent = "";
+        });
+
+       
+        row.querySelector(".delete-btn")!.addEventListener("click", () => {
+            const globalIndex = start + index;
+            nameAndDepartment.splice(globalIndex, 1);
+            storeEmployeeInLocalStorage();
+            renderPage(currentPage);
+        });
+
+        employeeTableBody.appendChild(row);
+    });
+
+    pageNumber.innerText = page.toString();
 }
 
 prevBtn.addEventListener("click", ()=>{
@@ -221,7 +247,7 @@ searchInput.addEventListener("input", () => {
     }
 })
 
-employeeTableBody.addEventListener("click", (event) => {
+/*employeeTableBody.addEventListener("click", (event) => {
     const target = event.target as HTMLElement;
 
     if(target.classList.contains("edit-btn")){
@@ -255,7 +281,7 @@ employeeTableBody.addEventListener("click", (event) => {
         }else alert("row not exist");
     }
 })
-
+*/
 const checkIfAllFill=()=>{
     if(nameInput.value.trim() !==""&&emailInput.value.trim()!==""&&ageInput.value.trim()!==""&&departmentInput.value.trim()!==""){
         addMassageError.textContent="";
