@@ -140,6 +140,7 @@ addEmployeeBtn.addEventListener("click", (event) => {
                 }
 
                 storeEmployeeInLocalStorage();
+                addMassageError.textContent="";
 
                 rowEdit=null;
             }else {
@@ -211,6 +212,11 @@ employeeTableBody.addEventListener("click", (event) => {
         ageInput.value=ageValue;
         departmentInput.value=departmentValue;
 
+        addMassageError.textContent="";
+        nameMassageError.textContent="";
+        emailMassageError.textContent="";
+        ageMassageError.textContent="";
+        departmentMassageError.textContent="";
 
     }
     if(target.classList.contains("delete-btn")){
