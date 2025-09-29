@@ -37,7 +37,7 @@ taskName:string,
 completed : boolean,
 createdAt: Date
 
-(images will be shared with you on teams)
+images are on TODO list images folder
 
 1- start by creating the nav bar which has the below tabs:
 All: will show all the TODO items active and completed and their perspective UI
