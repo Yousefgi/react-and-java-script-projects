@@ -69,8 +69,8 @@ This page will be a landing page that displays a list of products fetched from t
    - Upon success, show a short success message (e.g. “✅ Product added successfully!”)
    - Use `queryClient.invalidateQueries(['products'])` to automatically refresh the product list after a successful mutation.
 
-5. **Refresh button:**
-   Add a small “🔄 Refresh” button above the grid that triggers a refetch of all products using TanStack Query’s `refetch` method.
+5. **Refetch button:**
+   Add a small “🔄 Refetch” button above the grid that triggers a refetch of all products using TanStack Query’s `refetch` method.
 
 6. **Responsive design:**
    Ensure the page looks good on mobile and desktop.
