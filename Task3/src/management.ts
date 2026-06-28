@@ -98,7 +98,7 @@ const renderPage=(page:number)=>{
             departmentMassageError.textContent = "";
         });
 
-       
+
         row.querySelector(".delete-btn")!.addEventListener("click", () => {
             const globalIndex = start + index;
             nameAndDepartment.splice(globalIndex, 1);
